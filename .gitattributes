@@ -1,4 +1,3 @@
 * text=auto eol=lf
 *.ico binary
 LICENSE -text
-third-party/*.txt -text

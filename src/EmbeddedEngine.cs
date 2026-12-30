@@ -53,10 +53,6 @@ internal sealed class EmbeddedEngine : IDisposable {
             acl.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(role,null),
                 FileSystemRights.FullControl,InheritanceFlags.ContainerInherit|InheritanceFlags.ObjectInherit,
                 PropagationFlags.None,AccessControlType.Allow));
-#if QA
-        acl.AddAccessRule(new FileSystemAccessRule(WindowsIdentity.GetCurrent().User,FileSystemRights.FullControl,
-            InheritanceFlags.ContainerInherit|InheritanceFlags.ObjectInherit,PropagationFlags.None,AccessControlType.Allow));
-#endif
         return acl;
     }
     public EmbeddedEngine(){

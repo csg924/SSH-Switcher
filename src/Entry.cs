@@ -27,18 +27,10 @@ internal sealed class Entry {
  public string HostTrust {get{return Port==22?HostName:"["+HostName+"]:"+Port;}}
 
  public static string Root {get{
-#if QA
-   return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"isolated-profile");
-#else
    return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SSH-Switcher");
-#endif
  }}
  public static string SystemConfig {get{
-#if QA
-   return Path.Combine(Root,"ssh_config");
-#else
    return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),@".ssh\config");
-#endif
  }}
  public static string Output {get{return Path.Combine(Root,"exit.conf");}}
  public static string Inputs {get{return Path.Combine(Root,"entries.conf");}}
@@ -101,11 +93,7 @@ internal sealed class Entry {
  // configuration rules (including defaults, Include files and Host patterns).
  static Entry Resolve(string name){
    HostNameOnly(name);
-   string args="-G ";
-#if QA
-   args+="-F "+UI.Arg(SystemConfig)+" ";
-#endif
-   var info=new ProcessStartInfo(SshExe,args+name){
+   var info=new ProcessStartInfo(SshExe,"-G "+name){
      UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,
      RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8};
    string output;

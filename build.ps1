@@ -81,9 +81,6 @@ $compilerArgs = @(
     '/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll','/reference:System.Web.Extensions.dll',
     "/win32icon:$src\Switcher.ico","/resource:$src\Switcher.ico,SSH-Switcher.ico",
     "/resource:$src\route.json.in,route.json","/resource:$payload,network-engine.gz",
-    "/resource:$PSScriptRoot\third-party\sing-box-LICENSE.txt,sing-box-LICENSE.txt",
-    "/resource:$PSScriptRoot\third-party\NOTICES.txt,third-party-NOTICES.txt",
-    "/resource:$PSScriptRoot\third-party\GPL-3.0.txt,GPL-3.0.txt",
     "/resource:$PSScriptRoot\LICENSE,MITNC-1.1.txt","/out:$dest"
 )
 $sourceFiles = @(Get-ChildItem -LiteralPath $src -File -Filter '*.cs' | Sort-Object Name | ForEach-Object FullName)

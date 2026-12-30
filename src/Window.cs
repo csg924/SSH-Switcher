@@ -248,9 +248,7 @@ sealed class Switcher:Form {
     if(!quiet&&warning!="")UI.TextError(this,warning);
     if(!quiet&&list.Count==0&&warning=="")Edit(ConfigMode.Outlet,0);
     table.Focus();
-#if !QA
     tray.Visible=true;
-#endif
     cli=new LocalCli(HandleCommand);
     if(quiet){Hide();Opacity=1;}
   };
