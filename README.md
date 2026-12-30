@@ -1,6 +1,6 @@
 # SSH-Switcher
 
-在 Windows 上为同一台服务器切换 SSH 线路。直连或走中继，终端和 VS Code 始终连接同一个 Host。
+在 Windows 上为同一台服务器切换 SSH 线路。直连或走中继，终端和 VS Code 始终连接同一个 Host。配合ChatGPT等软件的 SSH 功能使用，实现同一远程服务器多个 SSH 入口的统一管理与手动切换，无需因网络环境变化而反复修改 SSH 配置或重新创建远程项目。
 
 [下载 Windows x64](https://github.com/csg924/SSH-Switcher/releases/download/v1.6.0/SSH-Switcher-v1.6.0-windows-amd64.zip) · 解压后运行 `SSH-Switcher.exe`，确认管理员提示。已内置 sing-box。
 
